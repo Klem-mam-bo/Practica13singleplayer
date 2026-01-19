@@ -3,7 +3,7 @@ package com.example.practica13singleplayer;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.os.Handler; 
+import android.os.Handler;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -16,21 +16,23 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Objects;
+
 public class MainActivity extends AppCompatActivity {
 
     public boolean Started = false;
     public boolean Finished = false;
 
 
-    private Handler handler = new Handler();
+    private final Handler handler = new Handler();
     private Runnable boatDriveRunnable;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         try {
-            this.getSupportActionBar().hide();
-        } catch (NullPointerException e) {}
+            Objects.requireNonNull(this.getSupportActionBar()).hide();
+        } catch (NullPointerException ignored) {}
 
         setContentView(R.layout.activity_main);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
@@ -56,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void Start(View view) {
-        ImageButton button = (ImageButton) findViewById(R.id.btnStart);
+        ImageButton button = findViewById(R.id.btnStart);
 
         if (!Finished) {
             if (!Started) {
